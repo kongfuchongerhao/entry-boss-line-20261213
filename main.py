@@ -1,15 +1,24 @@
+"""One-line entry: the line to your boss you'd never send."""
+
 import os
-from pathlib import Path
 
-LINE = "At 2:07 a.m. you pinged 'quick question?' about the deck, then read my answer verbatim in the 9 a.m. all-hands as your strategy — next time, at least wake up for your own promotion."
+ENTRY_TEXT = (
+    "At 2:07 a.m. you pinged 'quick question?' about the deck, "
+    "then read my answer verbatim in the 9 a.m. all-hands as your "
+    "strategy — next time, at least wake up for your own promotion."
+)
+
+OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 
 
-def main() -> None:
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
-    print(LINE)
+def write_entry(directory):
+    os.makedirs(directory, exist_ok=True)
+    target = os.path.join(directory, "entry.txt")
+    with open(target, "w", encoding="utf-8") as handle:
+        handle.write(ENTRY_TEXT + "\n")
+    return target
 
 
 if __name__ == "__main__":
-    main()
+    write_entry(OUTPUT_DIR)
+    print(ENTRY_TEXT)
